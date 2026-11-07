@@ -26,6 +26,12 @@ To develop a queue management system that issues numbers and shows the current q
 **Main CRUD resources (minimum):** Services, Queue numbers, Visits  
 **Key feature beyond CRUD:** Queue numbers issued in order per service, a public display that refreshes every few seconds, and average waiting time
 
+## Who can do what
+
+Patients get a queue number for a service. Front desk staff issue and call numbers. Nurses record visits and see only
+patients they serve. The display screen shows the queue but cannot change anything. Numbers are issued and called in
+order for each service.
+
 ---
 
 ## Requirements for every IT304 system
