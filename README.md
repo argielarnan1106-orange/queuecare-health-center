@@ -8,6 +8,7 @@ Sta. Lumina Rural Health Unit serves around 80 to 120 patients every day and man
 
 ### Roles
 | Role | What they can do |
+| --- | --- |
 | Patient | Get a queue number for a selected service and check their current queue status. |
 | Front Desk Staff | Register patients, issue queue numbers, and manage the calling of queue numbers. |
 | Nurse | Call the next patient, skip a patient, mark a visit as done, and record patient visits. They can only access patients they are assigned to serve. |
@@ -15,6 +16,7 @@ Sta. Lumina Rural Health Unit serves around 80 to 120 patients every day and man
 
 ### Resources (my database tables)
 | Resource | Fields |
+| --- | --- |
 | Services | id, service_name, description, status |
 | Queue Numbers | id, service_id, queue_number, patient_name, status, issued_at, called_at, completed_at |
 | Visits | id, queue_number_id, nurse_id, visit_date, start_time, end_time, status |
