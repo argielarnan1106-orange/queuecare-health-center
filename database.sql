@@ -155,8 +155,7 @@ CREATE TABLE visits (
 
 -- SAMPLE USERS
 -- Demo password for all accounts: password
--- The password_hash below is a bcrypt hash.
--- Use password_verify() in PHP.
+
 
 INSERT INTO users
     (id, full_name, username, password_hash, role)
