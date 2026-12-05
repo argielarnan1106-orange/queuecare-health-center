@@ -25,6 +25,7 @@ CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
     username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(255) NULL,
     password_hash VARCHAR(255) NOT NULL,
 
     role ENUM(
@@ -35,8 +36,11 @@ CREATE TABLE users (
     ) NOT NULL,
 
     is_active TINYINT(1) NOT NULL DEFAULT 1,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    UNIQUE KEY unique_user_email (email)
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
 -- ============================================
@@ -55,7 +59,8 @@ CREATE TABLE services (
     ) NOT NULL DEFAULT 'active',
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
 -- ============================================
@@ -106,7 +111,8 @@ CREATE TABLE queue_numbers (
     INDEX idx_queue_status (service_id, queue_date, status),
     INDEX idx_patient (patient_id),
     INDEX idx_nurse (assigned_nurse_id)
-);
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
 -- ============================================
@@ -145,7 +151,8 @@ CREATE TABLE visits (
 
     INDEX idx_visit_date (visit_date),
     INDEX idx_visit_nurse (nurse_id)
-);
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
 -- ============================================
@@ -156,33 +163,26 @@ CREATE TABLE visits (
 -- SAMPLE USERS
 -- Demo password for all accounts: password
 
-
 INSERT INTO users
-    (id, full_name, username, password_hash, role)
+    (id, full_name, username, email, password_hash, role)
 VALUES
-    (1, 'Maria Santos', 'frontdesk',
-     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
-     'front_desk'),
+    (1, 'Maria Santos', 'frontdesk', 'frontdesk@queuecare.demo',
+     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'front_desk'),
 
-    (2, 'Juan Dela Cruz', 'nurse1',
-     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
-     'nurse'),
+    (2, 'Juan Dela Cruz', 'nurse1', 'nurse1@queuecare.demo',
+     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'nurse'),
 
-    (3, 'Ana Reyes', 'nurse2',
-     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
-     'nurse'),
+    (3, 'Ana Reyes', 'nurse2', 'nurse2@queuecare.demo',
+     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'nurse'),
 
-    (4, 'Pedro Garcia', 'patient1',
-     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
-     'patient'),
+    (4, 'Pedro Garcia', 'patient1', 'patient1@queuecare.demo',
+     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'patient'),
 
-    (5, 'Sofia Cruz', 'patient2',
-     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
-     'patient'),
+    (5, 'Sofia Cruz', 'patient2', 'patient2@queuecare.demo',
+     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'patient'),
 
-    (6, 'QueueCare Display', 'display',
-     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
-     'display');
+    (6, 'QueueCare Display', 'display', 'display@queuecare.demo',
+     '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'display');
 
 
 -- SAMPLE SERVICES
@@ -284,5 +284,3 @@ VALUES
 -- ============================================
 -- END OF QUEUECARE DATABASE
 -- ============================================
-
-
